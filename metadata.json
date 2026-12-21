@@ -1,0 +1,6 @@
+{
+  "name": "Om Properties",
+  "description": "Minimalist luxury property management and heritage stays across Jodhpur, Rajasthan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Om Properties — Homes for Sale in Jodhpur</title>
+    <meta
+      name="description"
+      content="Luxury havelis, villas, and penthouses for sale across Jodhpur, Rajasthan."
+    />
+    <meta property="og:title" content="Om Properties — Homes for Sale in Jodhpur" />
+    <meta
+      property="og:description"
+      content="Luxury havelis, villas, and penthouses for sale in Jodhpur."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('om-properties-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' ? true : saved === 'light' ? false : prefersDark;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F9F8F6] text-[#141619] dark:bg-[#111316] dark:text-[#F0EDE6] antialiased selection:bg-[#1B365D]/15 dark:selection:bg-[#3B66A8]/35 selection:text-[#141619] dark:selection:text-[#F0EDE6]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
