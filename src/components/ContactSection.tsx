@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Check, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import type { Inquiry, InquiryInput, Property } from '../shared/types';
 import { validateInquiryInput } from '../shared/validation';
+import { SelectField } from './SelectField';
 
 interface ContactSectionProps {
   properties: Property[];
@@ -144,11 +145,11 @@ export function ContactSection({ properties, onSubmitInquiry }: ContactSectionPr
                   >
                     Property (optional)
                   </label>
-                  <select
+                  <SelectField
                     id="contact-property"
                     value={selectedPropertyId}
                     onChange={(e) => setSelectedPropertyId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-[16px] sm:text-[14px] bg-[#F9F8F6] dark:bg-[#111316] border border-[#D8D3C8] dark:border-[#323842] text-[#141619] dark:text-[#F0EDE6] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
+                    className="text-[16px] sm:text-[14px] bg-[#F9F8F6] dark:bg-[#111316] border border-[#D8D3C8] dark:border-[#323842] text-[#141619] dark:text-[#F0EDE6] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
                   >
                     <option value="">Any home</option>
                     {properties
@@ -158,7 +159,7 @@ export function ContactSection({ properties, onSubmitInquiry }: ContactSectionPr
                           {p.title} ({p.neighborhood})
                         </option>
                       ))}
-                  </select>
+                  </SelectField>
                 </div>
 
                 {showNote ? (

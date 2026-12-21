@@ -19,6 +19,7 @@ import {
   validatePropertyInput,
 } from '../shared/validation';
 import { SafeImage } from './SafeImage';
+import { SelectField } from './SelectField';
 
 type AdminTab = 'listings' | 'editor' | 'inquiries';
 
@@ -483,18 +484,19 @@ export function AdminPortal({
                           {property.likes}
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">
-                          <select
+                          <SelectField
+                            compact
                             aria-label={`Status for ${property.title}`}
                             value={property.status}
                             onChange={(e) =>
                               onUpdatePropertyStatus(property.id, e.target.value as PropertyStatus)
                             }
-                            className="px-2.5 py-1.5 text-[12px] bg-[#F9F8F6] dark:bg-[#111316] border border-[#D8D3C8] dark:border-[#323842] text-[#141619] dark:text-[#F0EDE6]"
+                            className="bg-[#F9F8F6] dark:bg-[#111316] border border-[#D8D3C8] dark:border-[#323842] text-[#141619] dark:text-[#F0EDE6]"
                           >
                             <option value="available">For Sale</option>
                             <option value="sold">Sold</option>
                             <option value="draft">Hidden</option>
-                          </select>
+                          </SelectField>
                         </td>
                         <td className="py-3.5 px-5 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-3">
@@ -606,20 +608,20 @@ export function AdminPortal({
                   >
                     Type
                   </label>
-                  <select
+                  <SelectField
                     id="prop-category"
                     value={form.category}
                     onChange={(e) =>
                       setForm((p) => ({ ...p, category: e.target.value as PropertyCategory }))
                     }
-                    className={FIELD_CLS}
+                    className="text-[16px] sm:text-[14px] bg-[#F9F8F6] dark:bg-[#111316] border border-[#D8D3C8] dark:border-[#323842] text-[#141619] dark:text-[#F0EDE6] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
                   >
                     {PROPERTY_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
                         {cat}
                       </option>
                     ))}
-                  </select>
+                  </SelectField>
                 </div>
 
                 <div>
@@ -629,18 +631,18 @@ export function AdminPortal({
                   >
                     Area
                   </label>
-                  <select
+                  <SelectField
                     id="prop-neighborhood"
                     value={form.neighborhood}
                     onChange={(e) => setForm((p) => ({ ...p, neighborhood: e.target.value }))}
-                    className={FIELD_CLS}
+                    className="text-[16px] sm:text-[14px] bg-[#F9F8F6] dark:bg-[#111316] border border-[#D8D3C8] dark:border-[#323842] text-[#141619] dark:text-[#F0EDE6] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
                   >
                     {JODHPUR_NEIGHBORHOODS.map((area) => (
                       <option key={area} value={area}>
                         {area}
                       </option>
                     ))}
-                  </select>
+                  </SelectField>
                 </div>
 
                 <div>
@@ -674,18 +676,18 @@ export function AdminPortal({
                   >
                     Status
                   </label>
-                  <select
+                  <SelectField
                     id="prop-status"
                     value={form.status}
                     onChange={(e) =>
                       setForm((p) => ({ ...p, status: e.target.value as PropertyStatus }))
                     }
-                    className={FIELD_CLS}
+                    className="text-[16px] sm:text-[14px] bg-[#F9F8F6] dark:bg-[#111316] border border-[#D8D3C8] dark:border-[#323842] text-[#141619] dark:text-[#F0EDE6] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
                   >
                     <option value="available">For Sale</option>
                     <option value="sold">Sold</option>
                     <option value="draft">Hidden</option>
-                  </select>
+                  </SelectField>
                 </div>
               </div>
 
@@ -955,18 +957,19 @@ export function AdminPortal({
                     </div>
 
                     <div className="lg:col-span-4 flex items-center lg:justify-end gap-3">
-                      <select
+                      <SelectField
+                        compact
                         aria-label={`Status for ${inquiry.name}`}
                         value={inquiry.status}
                         onChange={(e) =>
                           onUpdateInquiryStatus(inquiry.id, e.target.value as InquiryStatus)
                         }
-                        className="px-3 py-2 text-[12px] font-medium bg-[#F9F8F6] dark:bg-[#111316] border border-[#D8D3C8] dark:border-[#323842] text-[#141619] dark:text-[#F0EDE6]"
+                        className="font-medium bg-[#F9F8F6] dark:bg-[#111316] border border-[#D8D3C8] dark:border-[#323842] text-[#141619] dark:text-[#F0EDE6]"
                       >
                         <option value="New">New</option>
                         <option value="Contacted">Contacted</option>
                         <option value="Closed">Closed</option>
-                      </select>
+                      </SelectField>
                       <button
                         type="button"
                         onClick={() => {

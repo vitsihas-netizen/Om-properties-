@@ -35,18 +35,29 @@
   }
 
   button,
-  a,
-  input,
-  select,
-  textarea {
+  a {
     &:focus-visible {
       outline: 2px solid var(--color-indigo-fort);
       outline-offset: 2px;
     }
   }
 
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 1px solid var(--color-indigo-fort);
+      outline-offset: -1px;
+    }
+  }
+
   html.dark button,
-  html.dark a,
+  html.dark a {
+    &:focus-visible {
+      outline-color: #7ea6e0;
+    }
+  }
+
   html.dark input,
   html.dark select,
   html.dark textarea {

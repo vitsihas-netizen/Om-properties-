@@ -29,6 +29,7 @@ import { PropertyDetailModal } from './components/PropertyDetailModal';
 import { NeighborhoodsSection } from './components/NeighborhoodsSection';
 import { ContactSection } from './components/ContactSection';
 import { AdminPortal } from './components/AdminPortal';
+import { SelectField } from './components/SelectField';
 
 type ThemeMode = 'auto' | 'light' | 'dark';
 
@@ -419,30 +420,34 @@ export default function App() {
                       className="w-full pl-10 pr-3.5 py-2.5 text-[16px] sm:text-[13px] bg-white dark:bg-[#181B20] border border-[#D8D3C8] dark:border-[#2F3540] text-[#141619] dark:text-[#F0EDE6] placeholder:text-[#8E939A] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
                     />
                   </div>
-                  <select
-                    aria-label="Filter by area"
-                    value={districtFilter}
-                    onChange={(e) => setDistrictFilter(e.target.value)}
-                    className="px-3.5 py-2.5 text-[16px] sm:text-[13px] bg-white dark:bg-[#181B20] border border-[#D8D3C8] dark:border-[#2F3540] text-[#141619] dark:text-[#F0EDE6] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
-                  >
-                    <option value="All">All Areas</option>
-                    {uniqueDistricts.map((district) => (
-                      <option key={district} value={district}>
-                        {district}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    aria-label="Sort properties"
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value as SortOption)}
-                    className="px-3.5 py-2.5 text-[16px] sm:text-[13px] bg-white dark:bg-[#181B20] border border-[#D8D3C8] dark:border-[#2F3540] text-[#141619] dark:text-[#F0EDE6] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
-                  >
-                    <option value="featured">Featured</option>
-                    <option value="popular">Most Saved</option>
-                    <option value="price-asc">Price: Low to High</option>
-                    <option value="price-desc">Price: High to Low</option>
-                  </select>
+                  <div className="sm:w-44 shrink-0">
+                    <SelectField
+                      aria-label="Filter by area"
+                      value={districtFilter}
+                      onChange={(e) => setDistrictFilter(e.target.value)}
+                      className="text-[16px] sm:text-[13px] bg-white dark:bg-[#181B20] border border-[#D8D3C8] dark:border-[#2F3540] text-[#141619] dark:text-[#F0EDE6] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
+                    >
+                      <option value="All">All Areas</option>
+                      {uniqueDistricts.map((district) => (
+                        <option key={district} value={district}>
+                          {district}
+                        </option>
+                      ))}
+                    </SelectField>
+                  </div>
+                  <div className="sm:w-48 shrink-0">
+                    <SelectField
+                      aria-label="Sort properties"
+                      value={sortBy}
+                      onChange={(e) => setSortBy(e.target.value as SortOption)}
+                      className="text-[16px] sm:text-[13px] bg-white dark:bg-[#181B20] border border-[#D8D3C8] dark:border-[#2F3540] text-[#141619] dark:text-[#F0EDE6] focus:border-[#1B365D] dark:focus:border-[#7EA6E0]"
+                    >
+                      <option value="featured">Featured</option>
+                      <option value="popular">Most Saved</option>
+                      <option value="price-asc">Price: Low to High</option>
+                      <option value="price-desc">Price: High to Low</option>
+                    </SelectField>
+                  </div>
                   {hasActiveFilters && (
                     <button
                       type="button"
